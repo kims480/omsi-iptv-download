@@ -84,19 +84,30 @@
   }).catch(function () {});
 })();
 (function () {
-  var DATA = "g-2551fd7cb9a5.dat";
+  // Each gift code has its own settings file, named from a hash of the code,
+  // so the site holds no list of codes or accounts.
+  async function fileFor(code) {
+    var h = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("omsi-gift:" + code)));
+    var hex = ""; for (var i = 0; i < 12; i++) hex += h[i].toString(16).padStart(2, "0");
+    return "g/" + hex + ".dat";
+  }
+  function normalize(v) {
+    var c = v.toLowerCase().replace(/[^a-z0-9]/g, "");
+    return c.length === 16 ? c.match(/.{4}/g).join("-") : v.trim().toLowerCase();
+  }
   var form = document.getElementById("f"), input = document.getElementById("pw"), msg = document.getElementById("msg");
   function say(t, cls) { msg.textContent = t; msg.className = cls || ""; }
   function b64(s) { var bin = atob(s), a = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return a; }
   form.addEventListener("submit", async function (e) {
     e.preventDefault();
-    var code = input.value.trim().toLowerCase();
+    var code = normalize(input.value);
     if (!code) { say("Type the gift code first.", "err"); input.focus(); return; }
     if (!window.crypto || !crypto.subtle) { say("This browser can't open the file. Try Chrome on a phone.", "err"); return; }
     say("Checking the code…");
     try {
-      var res = await fetch(DATA, { cache: "no-store" });
-      if (!res.ok) throw new Error("missing");
+      var res = await fetch(await fileFor(code), { cache: "no-store" });
+      if (res.status === 404) { say("That code isn't right. Check it and try again.", "err"); input.select(); return; }
+      if (!res.ok) throw new Error("http " + res.status);
       var box = await res.json();
       var base = await crypto.subtle.importKey("raw", new TextEncoder().encode(code), "PBKDF2", false, ["deriveKey"]);
       var key = await crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: b64(box.salt), iterations: box.iter },
