@@ -30,6 +30,8 @@
   .btn:focus-visible, input:focus-visible { outline: 3px solid #93C5FD; outline-offset: 2px; }
   .btn svg { width: 20px; height: 20px; fill: currentColor; }
   input { flex: 1 1 220px; min-width: 0; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 12px; padding: 13px 14px; font-size: 16px; font-family: ui-monospace, Menlo, Consolas, monospace; }
+  .row { align-items: center; }
+  .ver { color: var(--faint); font-size: 14px; }
   #msg { margin-top: 10px; font-size: 14px; min-height: 21px; }
   #msg.ok { color: var(--ok); } #msg.err { color: var(--err); }
   footer { color: var(--faint); font-size: 13px; margin-top: 36px; border-top: 1px solid var(--line); padding-top: 16px; }
@@ -49,6 +51,7 @@
         <svg viewBox="0 0 24 24"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg>
         Download for Android
       </a>
+      <span class="ver" id="ver">Version 0.28.1</span>
     </div>
   </section>
 
@@ -73,6 +76,13 @@
   <footer>OMSI IPTV is a player only and does not provide any channels or content. This page is private: please don't share the link or the code.</footer>
 </main>
 <script>
+(function () {
+  // Version follows the main page, which the release workflow rewrites on every release.
+  fetch("index.html", { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) {
+    var m = /Version\s+([0-9][0-9A-Za-z.\-]*)/.exec(t);
+    if (m) document.getElementById("ver").textContent = "Version " + m[1];
+  }).catch(function () {});
+})();
 (function () {
   var DATA = "g-2551fd7cb9a5.dat";
   var form = document.getElementById("f"), input = document.getElementById("pw"), msg = document.getElementById("msg");
