@@ -20,6 +20,7 @@
   .brand img { width: 56px; height: 56px; border-radius: 14px; }
   .brand b { font-size: 28px; letter-spacing: -0.5px; } .brand b span { color: var(--accent); }
   h1 { font-size: clamp(28px, 6vw, 40px); line-height: 1.15; letter-spacing: -1px; margin-top: 32px; }
+  .from { color: var(--accent); font-weight: 600; font-size: 16px; margin-top: 6px; }
   .lead { color: var(--muted); font-size: 17px; margin-top: 10px; }
   .step { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; margin-top: 20px; }
   .step h2 { font-size: 18px; display: flex; align-items: center; gap: 10px; }
@@ -40,7 +41,8 @@
 <body>
 <main>
   <div class="brand"><img src="icon.png" alt=""><b>OMSI <span>IPTV</span></b></div>
-  <h1>A gift for you 🎁</h1>
+  <h1><span id="hi">A gift for you</span> 🎁</h1>
+  <p class="from" id="from" hidden></p>
   <p class="lead">Install the app, then load the ready settings so everything works right away. You need the gift code that was sent to you with this link.</p>
 
   <section class="step">
@@ -76,6 +78,20 @@
   <footer>OMSI IPTV is a player only and does not provide any channels or content. This page is private: please don't share the link or the code.</footer>
 </main>
 <script>
+(function () {
+  // Personal greeting: the gift maker adds #to=<name> to the link. The part after # never reaches the server.
+  try {
+    var to = new URLSearchParams(location.hash.slice(1)).get("to");
+    if (to && (to = to.trim().slice(0, 60))) {
+      var hi = document.getElementById("hi");
+      hi.textContent = "A gift for you, ";
+      var b = document.createElement("bdi"); b.textContent = to; hi.appendChild(b);
+      document.title = "OMSI IPTV · A gift for " + to;
+      var by = (new URLSearchParams(location.hash.slice(1)).get("from") || "").trim().slice(0, 40);
+      if (by) { var from = document.getElementById("from"); from.textContent = "Prepared especially for you by " + by; from.hidden = false; }
+    }
+  } catch (e) {}
+})();
 (function () {
   // Version follows the main page, which the release workflow rewrites on every release.
   fetch("index.html", { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (t) {
