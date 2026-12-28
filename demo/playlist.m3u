@@ -1,0 +1,21 @@
+#EXTM3U url-tvg="https://kims480.github.io/omsi-iptv-download/demo/guide.xml.gz"
+#EXTINF:-1 tvg-id="demo.1" tvg-chno="1" tvg-logo="https://kims480.github.io/omsi-iptv-download/demo/art/ch1.png" group-title="News",Morning Desk
+https://kims480.github.io/omsi-iptv-download/demo/clip/live.m3u8
+#EXTINF:-1 tvg-id="demo.2" tvg-chno="2" tvg-logo="https://kims480.github.io/omsi-iptv-download/demo/art/ch2.png" group-title="News",City Report
+https://kims480.github.io/omsi-iptv-download/demo/clip/live.m3u8
+#EXTINF:-1 tvg-id="demo.3" tvg-chno="3" tvg-logo="https://kims480.github.io/omsi-iptv-download/demo/art/ch3.png" group-title="Nature",Wild Trails
+https://kims480.github.io/omsi-iptv-download/demo/clip/live.m3u8
+#EXTINF:-1 tvg-id="demo.4" tvg-chno="4" tvg-logo="https://kims480.github.io/omsi-iptv-download/demo/art/ch4.png" group-title="Nature",Sea and Sand
+https://kims480.github.io/omsi-iptv-download/demo/clip/live.m3u8
+#EXTINF:-1 tvg-id="demo.5" tvg-chno="5" tvg-logo="https://kims480.github.io/omsi-iptv-download/demo/art/ch5.png" group-title="Kids",Little Lanterns
+https://kims480.github.io/omsi-iptv-download/demo/clip/live.m3u8
+#EXTINF:-1 tvg-id="demo.6" tvg-chno="6" tvg-logo="https://kims480.github.io/omsi-iptv-download/demo/art/ch6.png" group-title="Lifestyle",Open Kitchen
+https://kims480.github.io/omsi-iptv-download/demo/clip/live.m3u8
+#EXTINF:-1 tvg-id="demo.7" tvg-chno="7" tvg-logo="https://kims480.github.io/omsi-iptv-download/demo/art/ch7.png" group-title="Lifestyle",Garden Hour
+https://kims480.github.io/omsi-iptv-download/demo/clip/live.m3u8
+#EXTINF:-1 tvg-id="demo.8" tvg-chno="8" tvg-logo="https://kims480.github.io/omsi-iptv-download/demo/art/ch8.png" group-title="Music",Night Strings
+https://kims480.github.io/omsi-iptv-download/demo/clip/live.m3u8
+#EXTINF:-1 tvg-id="demo.9" tvg-chno="9" tvg-logo="https://kims480.github.io/omsi-iptv-download/demo/art/ch9.png" group-title="Documentary",Deep Sky
+https://kims480.github.io/omsi-iptv-download/demo/clip/live.m3u8
+#EXTINF:-1 tvg-id="demo.10" tvg-chno="10" tvg-logo="https://kims480.github.io/omsi-iptv-download/demo/art/ch10.png" group-title="Documentary",Old Harbour
+https://kims480.github.io/omsi-iptv-download/demo/clip/live.m3u8
